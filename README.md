@@ -20,3 +20,7 @@ Aplicación web estática (HTML, CSS y JavaScript) que reemplaza al informe trad
 
 ## Despliegue
 Cloudflare Pages: proyecto `ti3062-08`, sin comando de build y directorio de salida `/`.
+
+## Enlaces
+- Repositorio: https://github.com/MilkyDre/ti3062-08
+- Sistema publicado: https://ti3062-08.pages.dev (se activa al conectar Cloudflare Pages)
