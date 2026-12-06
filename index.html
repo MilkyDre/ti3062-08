@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TI3062 · Sistema de gestión del proyecto · NN 08</title>
+<link rel="stylesheet" href="css/styles.css"></head>
+<body>
+<aside id="nav"><h1>TI3062 · Proyecto NN <span id="nn"></span></h1><nav id="menu"></nav>
+<div class="tools">
+<button id="btnPdf" class="primary">Generar PDF</button>
+<button id="btnExp">Exportar JSON</button>
+<label class="btn">Importar JSON<input type="file" id="fileImp" accept="application/json" hidden></label>
+<button id="btnReset" class="danger">Restaurar datos del repositorio</button>
+<small id="saved"></small></div></aside>
+<main id="view"></main>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/jspdf.plugin.autotable.min.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+</body></html>
