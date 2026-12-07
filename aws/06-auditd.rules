@@ -1,0 +1,9 @@
+# /etc/audit/rules.d/ti3062-08.rules  (instalar: apt-get install -y auditd; luego augenrules --load)
+# Ubuntu 26.04: /usr/bin/sudo es un enlace a sudo-rs; la regla vigila la ruta real (hallazgo H-08). Verificar con: readlink -f /usr/bin/sudo
+-a always,exit -F arch=b64 -S execve -F path=/usr/lib/cargo/bin/sudo -k uso_sudo
+-w /etc/passwd -p wa -k cambios_passwd
+-w /etc/sudoers -p wa -k cambios_sudoers
+-w /etc/sudoers.d/ -p wa -k cambios_sudoers
+-w /etc/ssh/sshd_config -p wa -k cambios_sshd
+-w /etc/ssh/sshd_config.d/ -p wa -k cambios_sshd
+# Los accesos SSH quedan en auditd como USER_LOGIN/USER_AUTH (ausearch -m USER_LOGIN) y en /var/log/auth.log
