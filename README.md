@@ -1,7 +1,7 @@
 # ti3062-08 · Sistema de gestión del proyecto integrador
 
 - **Autor:** Camila Herrera (número de lista 08) · TI3062 Seguridad en Cloud Computing, INACAP La Serena
-- **URL publicada:** https://ti3062-08.pages.dev
+- **URL publicada:** https://ti3062-08.camila-ch-pasten.workers.dev
 - **Datos del proyecto:** `data/proyecto-08.json`
 
 ## Descripción
@@ -44,8 +44,8 @@ Los 11 hallazgos (5 desviaciones corregidas durante la validación), las 37 evid
 No se versionan credenciales: la contraseña de `app_08` vive solo en `/etc/app08/db.env` de web-08, las llaves privadas en `/root/claves08` y el secreto TOTP en el perfil de `adm08` en bd-08.
 
 ## Despliegue
-Cloudflare Pages: proyecto `ti3062-08`, sin comando de build y directorio de salida `/`.
+Cloudflare (Workers & Pages): proyecto `ti3062-08` conectado a este repositorio, sin comando de build y con el directorio raíz como salida. Cada commit en `main` se publica automáticamente en https://ti3062-08.camila-ch-pasten.workers.dev.
 
 ## Enlaces
 - Repositorio: https://github.com/MilkyDre/ti3062-08
-- Sistema publicado: https://ti3062-08.pages.dev (se activa al conectar Cloudflare Pages)
+- Sistema publicado: https://ti3062-08.camila-ch-pasten.workers.dev
