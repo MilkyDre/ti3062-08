@@ -306,7 +306,7 @@
     "seguridad": "Security Groups con estado, subredes públicas y privadas, aislamiento por tablas de rutas; controles de SO complementarios.",
     "disponibilidad": "Zonas de disponibilidad (us-east-1a elegida), snapshots de volúmenes, respaldos cron.",
     "costo": "US$ 0,0104/h por t3.micro ≈ US$ 7,59/mes por instancia; 2 instancias ≈ US$ 15,2/mes más EBS gp3 de 8 GiB por volumen (estimado < US$ 2/mes) ≈ US$ 17/mes.",
-    "fuente": "aws.amazon.com/ec2/pricing/on-demand y calculadora oficial calculator.aws (contrastar antes de la defensa)",
+    "fuente": "Precio verificado el 08-12-2026: t3.micro US$ 0,0104/h on-demand Linux en us-east-1 (página oficial de precios EC2 y agregadores públicos de precios). Estimación mensual con 730 h; confirmar en calculator.aws antes de producción.",
     "beneficios": "Entorno disponible en el curso, sin costo adicional y con ecosistema maduro.",
     "limitaciones": "Sin IAM, CloudTrail ni EBS cifrado en AWS Academy; sesión limitada.",
     "riesgos": "Dependencia de la sesión del laboratorio; instancia única por capa."
@@ -318,7 +318,7 @@
     "seguridad": "NSG, subredes, rutas definidas por el usuario; controles de SO complementarios.",
     "disponibilidad": "Zonas de disponibilidad, snapshots de disco y Azure Backup.",
     "costo": "US$ 0,0104/h por B1s ≈ US$ 7,59/mes por VM (East US); 2 VM ≈ US$ 15,2/mes más discos administrados (estimado US$ 2 a 4/mes) ≈ US$ 17 a 19/mes.",
-    "fuente": "azure.microsoft.com/pricing/details/virtual-machines/linux y azure.microsoft.com/pricing/calculator (contrastar antes de la defensa)",
+    "fuente": "Precio verificado el 08-12-2026: Standard_B1s US$ 0,0104/h pago por uso Linux en East US (precios publicados de Azure Retail Prices). Estimación mensual con 730 h; confirmar en la calculadora de Azure antes de producción.",
     "beneficios": "Integración con Microsoft Entra ID y cifrado de disco administrado disponible.",
     "limitaciones": "No es el entorno de la evaluación; requiere tarjeta o créditos propios.",
     "riesgos": "Costos fuera del curso y curva de configuración adicional."
@@ -348,9 +348,9 @@
     "proteccion": "Llaves ED25519, sin root ni contraseña, TOTP para administradores."
    },
    {
-    "componente": "Formulario y vista web (endpoints HTTP/HTTPS)",
+    "componente": "Formulario y vista web en web-08 (endpoints HTTP/HTTPS; no hay API REST expuesta)",
     "tipo": "Endpoint/API",
-    "proteccion": "Puertos 80/443 como única exposición pública; consultas parametrizadas."
+    "proteccion": "Única superficie pública (80/443); validación de campos, consultas parametrizadas y salida escapada (SI-10). La BD no tiene endpoint público (SC-7)."
    },
    {
     "componente": "Base de datos ti3062_08 y usuario de aplicación",
@@ -1252,23 +1252,23 @@
   "gobierno": [
    {
     "area": "Identidad",
-    "coherencia": "Grupos funcionales y usuarios por rol con sufijo 08; sin cuentas compartidas (por implementar en T08)."
+    "coherencia": "Grupos administracion08, desarrollo08 y auditoria08 con usuarios adm08, des08 y aud08, llaves ED25519 individuales y sin cuentas compartidas; implementado y verificado en P5 (EV-22, EV-23, EV-27)."
    },
    {
     "area": "Acceso",
-    "coherencia": "Mínimo privilegio en SG y sudoers, SSH por llaves y TOTP para administración."
+    "coherencia": "Mínimo privilegio en SG y sudoers, SSH por llaves y TOTP para administración. Verificado en P3, P5, P6 y P7."
    },
    {
     "area": "Monitoreo",
-    "coherencia": "auditd sobre sudo, passwd, sudoers y sshd_config, y registro de accesos SSH."
+    "coherencia": "auditd sobre sudo, passwd, sudoers y sshd_config, y registro de accesos SSH. Verificado en P7 tras corregir la ruta de sudo-rs (EV-29)."
    },
    {
     "area": "Continuidad",
-    "coherencia": "Zona justificada, snapshots de ambos volúmenes y restauración probada."
+    "coherencia": "Zona justificada, snapshots de ambos volúmenes y restauración probada. Evidencias EV-16 y EV-37."
    },
    {
     "area": "Respaldo",
-    "coherencia": "Respaldo diario por cron almacenado en volumen cifrado LUKS."
+    "coherencia": "Respaldo diario por cron almacenado en volumen cifrado LUKS. Verificado en P8 (EV-30)."
    }
   ],
   "mejoras": [
