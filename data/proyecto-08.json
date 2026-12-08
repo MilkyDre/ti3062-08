@@ -1208,6 +1208,13 @@
     "req": "RNF-01",
     "nist": "AC-2, AC-17",
     "correccion": "Restringido por SG y UFW al rango de Instance Connect y a la IP de administración; declarado como riesgo residual."
+   },
+   {
+    "tipo": "Desviación",
+    "descripcion": "La pauta indica Cloudflare Pages (ti3062-08.pages.dev), pero el panel actual de Cloudflare crea los sitios estáticos como Workers con static assets; el sistema quedó en ti3062-08.camila-ch-pasten.workers.dev.",
+    "req": "RNF-04",
+    "nist": "CM-2",
+    "correccion": "Mismo proveedor, sitio estático conectado a GitHub con despliegue automático en cada commit; verificado el 08-12-2026 (carga, datos y PDF de 27 páginas)."
    }
   ],
   "cia": {
